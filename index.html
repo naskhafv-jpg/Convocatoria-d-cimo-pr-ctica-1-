@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica de convocatoria · Comunicación y Lenguaje · Décimo</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--tx:#222;--mu:#666;--br:#ddd6c8;--ac:#7a2e1d;--ok:#1d7a3e;--okb:#e3f4e9;--ko:#b3261e;--kob:#fbe7e5}
+@media(prefers-color-scheme:dark){:root{--bg:#17150f;--card:#221f17;--tx:#eee9dc;--mu:#a9a392;--br:#413c2e;--ac:#e0987f;--ok:#6fd195;--okb:#16301f;--ko:#f2a29c;--kob:#3a1c1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Georgia,'Times New Roman',serif}
+.w{max-width:780px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0;color:var(--ac)}
+.sub{color:var(--mu);font-size:.9rem;margin:0 0 12px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--br)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:110px;padding:8px;border:1px solid var(--br);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer;font:inherit;font-size:.9rem}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sc{font-size:.85rem;color:var(--mu);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--br);border-radius:10px;padding:14px;margin:14px 0}
+.card h3{margin:0 0 8px;font-size:1rem;color:var(--ac)}
+.t{background:var(--bg);border-left:3px solid var(--ac);padding:8px 12px;margin:8px 0;font-style:italic;font-size:.93rem}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--br);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;font-size:.95rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.ko{background:var(--kob);border-color:var(--ko)}
+.opt:disabled{cursor:default;color:var(--tx);opacity:1}
+.ex{margin-top:8px;font-size:.9rem;color:var(--mu)}
+textarea{width:100%;min-height:90px;padding:8px;border:1px solid var(--br);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;font-size:.95rem;resize:vertical}
+.btn{margin-top:8px;padding:7px 14px;border:1px solid var(--ac);background:none;color:var(--ac);border-radius:8px;cursor:pointer;font:inherit;font-size:.9rem}
+.mod{margin-top:8px;padding:8px 12px;background:var(--okb);border-radius:8px;font-size:.9rem}
+.cnt{font-size:.8rem;color:var(--mu)}
+.cnt.good{color:var(--ok)}
+.fin{text-align:center;font-size:1.1rem;padding:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Práctica de convocatoria</h1>
+<p class="sub">Comunicación y Lenguaje · Décimo año · Odisea, Heracles, Quijote, Siglo de Oro, Madame Bovary, Fuenteovejuna y gramática (pasivas y vicios del lenguaje). Los fragmentos largos aparecen resumidos.</p>
+<div class="bar">
+<div class="tabs"><button class="on" data-s="s1">I. Selección única (28)</button><button data-s="s2">II. Respuesta corta (11)</button><button data-s="s3">III. Desarrollo (16)</button></div>
+<div class="sc" id="sc">Aciertos: 0 / 28 · Respondidas: 0</div>
+</div>
+<section id="s1"></section>
+<section id="s2" hidden></section>
+<section id="s3" hidden></section>
+</div>
+<script>
+const MC=[
+["Antes de pasar frente a las sirenas, Odiseo tapa con cera los oídos de sus compañeros y ordena que lo aten al mástil; si suplica que lo suelten, deben apretar más las ataduras.","La actitud de Odiseo se interpreta principalmente como",["sofrosine: reconoce su propia debilidad y la prevé con un plan que le permite escuchar el canto sin perder el rumbo.","cobardía, pues evita enfrentar el peligro y delega todo en sus compañeros.","desconfianza hacia sus compañeros, a quienes considera incapaces de resistir."],0,"Prevé su flaqueza y se limita de antemano: prudencia y autocontrol."],
+["Para postergar su matrimonio con uno de los pretendientes, Penélope teje de día un sudario para Laertes y lo desteje de noche, durante años.","Esta acción permite afirmar que Penélope",["comparte con Odiseo la astucia y la fidelidad, pues resiste mediante el ingenio y no con la fuerza.","es una figura pasiva que espera sin intervenir en su destino.","cede finalmente ante los pretendientes por falta de recursos."],0,"La treta del sudario muestra ingenio (metis) y lealtad."],
+["Ya a bordo, Odiseo se burla del cíclope y, pese a los ruegos de sus compañeros, le grita su verdadero nombre. Polifemo pide a su padre Poseidón que Odiseo no vuelva a casa, o que llegue tarde, solo y en nave ajena.","Del episodio se infiere que",["la soberbia de Odiseo contribuye a provocar la ira divina que prolonga su viaje: no todo infortunio es ajeno a sus actos.","Poseidón castiga a Odiseo sin ninguna relación con sus acciones, por mero capricho.","los dioses abandonan a Odiseo por haber sido prudente con el cíclope."],0,"Su vanidad (hybris) desencadena el castigo de Poseidón."],
+["Eumeo, el porquerizo, recibe al mendigo (Odiseo disfrazado) y le ofrece alimento y refugio. Los pretendientes, en cambio, consumen los bienes de Odiseo y maltratan al mendigo.","El contraste pone de relieve que la hospitalidad (xenia) en la epopeya",["es un valor moral que distingue a los justos de los desmesurados, y su violación se castiga.","es solo una cortesía opcional sin consecuencias en la trama.","se reserva a quienes pueden pagarla con riquezas."],0,"Los hospitalarios son premiados; los pretendientes pagan su abuso."],
+["Las flechas y la maza no hieren al León de Nemea, de piel invulnerable. Heracles lo acorrala en su cueva, lo estrangula y lo despelleja con sus propias garras; luego usa la piel como armadura.","El episodio sugiere que",["el héroe vence cuando adapta su método al descubrir que el recurso habitual falla, y convierte la fuerza del rival en ventaja.","la victoria depende exclusivamente de armas más potentes.","Heracles triunfa porque Atenea mata a la fiera."],0,"Cambia de estrategia y aprovecha el propio recurso de la fiera."],
+["Euristeo ordena a Heracles traer a Cerbero desde el Hades. Cuando Heracles aparece con el perro, el rey, aterrado, se esconde en una tinaja de bronce y le pide que lo devuelva.","La reacción del rey permite interpretar que",["la autoridad que impone los trabajos no coincide con el valor real: quien manda es temeroso y quien obedece muestra coraje.","Euristeo es el verdadero héroe, pues planea la hazaña.","Heracles fracasa, pues el rey rechaza el trabajo."],0,"Ironía: el poderoso es cobarde; el obediente es valiente."],
+["Para obtener las manzanas de las Hespérides, Heracles sostiene el cielo mientras Atlas las recoge. Atlas, reacio a retomar la carga, propone llevarlas él mismo. Heracles finge aceptar y le pide que sostenga el cielo un momento para acomodarse; en cuanto Atlas lo hace, Heracles se marcha.","Este episodio permite concluir que en los trabajos de Heracles",["la astucia complementa la fuerza y le permite evitar quedar atrapado por las trampas de otros.","la fuerza física es siempre suficiente, por lo que la astucia es innecesaria.","los héroes no pueden engañar sin perder su honra."],0,"Fuerza + ingenio: no cae en la trampa de Atlas."],
+["Sancho advierte que lo que ven son molinos, pero don Quijote insiste en que son gigantes y arremete; sale maltrecho. Luego explica que el sabio Frestón convirtió a los gigantes en molinos para quitarle la gloria.","La reacción del protagonista evidencia que",["interpreta la realidad desde su ideal y protege esa visión con explicaciones fantásticas cuando la evidencia la contradice.","miente a sabiendas para impresionar a Sancho.","comparte con Sancho la misma percepción de la realidad."],0,"Su ideal es tan fuerte que reinterpreta el fracaso."],
+["Tras el primer regreso de don Quijote, el cura y el barbero revisan su biblioteca, salvan algunos libros de caballerías y condenan otros, comentando la calidad de cada uno.","El escrutinio de la biblioteca es significativo porque",["la novela incorpora dentro de su propia ficción una discusión literaria sobre los libros que parodia.","elimina toda referencia a la literatura anterior.","presenta los libros de caballerías como modelos sin defectos."],0,"Es metaficción y crítica literaria dentro de la novela."],
+["Sancho, nombrado gobernador de Barataria, resuelve pleitos con sentido común y justicia; al cabo de unos días renuncia, diciendo que ni gana ni pierde, y regresa con su asno.","Este episodio revela que",["Sancho posee criterio propio y honradez: su realismo puede ser sabio y no solo un contraste cómico con su amo.","Sancho fracasa porque carece de toda capacidad práctica.","Sancho adopta por completo las ilusiones de don Quijote."],0,"Se aleja de la mera caricatura del escudero simple."],
+["Don Quijote elige a una labradora del Toboso, Aldonza Lorenzo, y la convierte en su dama Dulcinea, a quien dedica sus hazañas aunque casi no la conoce.","La creación de Dulcinea muestra que",["la imaginación del protagonista transforma lo cotidiano en objeto de culto caballeresco, lo que parodia la dama idealizada del género.","don Quijote conoce bien a Dulcinea y la ama realmente.","Dulcinea es una noble de la corte."],0,"Aldonza real vs. Dulcinea imaginada: parodia e idealismo."],
+["Un joven lee sobre inversiones, está seguro de que se hará millonario en un mes, ignora las advertencias de su familia y pierde todos sus ahorros.","Con base en el quijotismo, su conducta puede interpretarse como",["parcialmente quijotesca por ignorar la realidad y las advertencias, pero sin el sentido ético y desinteresado del ideal del personaje.","plenamente quijotesca, pues cualquier ilusión equivale al idealismo de don Quijote.","nada quijotesca, pues don Quijote nunca desconoce la realidad."],0,"Hay ceguera ante la realidad, pero su meta es solo material."],
+["Fray Luis de León: «¡Qué descansada vida / la del que huye el mundanal ruïdo / y sigue la escondida / senda por donde han ido / los pocos sabios que en el mundo han sido!».","El fragmento desarrolla principalmente",["el beatus ille: elogio de la vida retirada y sencilla frente al bullicio y las ambiciones del mundo.","el carpe diem: invitación a gozar de la juventud.","una crítica burlesca al poder del dinero."],0,"Beatus ille: dichoso el que vive apartado del ruido mundano."],
+["Quevedo, «Amor constante más allá de la muerte»: «Serán ceniza, mas tendrá sentido; / polvo serán, mas polvo enamorado».","El fragmento es barroco porque",["enfrenta lo efímero (cuerpo reducido a polvo) y lo eterno (amor que persiste), con una paradoja que expresa la tensión de la época.","afirma que el amor muere junto con el cuerpo.","invita a disfrutar la juventud antes de que pase."],0,"Paradoja y tensión entre muerte y permanencia del amor."],
+["Texto 1: usa latinismos, hipérbaton, metáforas sensoriales y vocabulario refinado para producir belleza formal. Texto 2: juega con ideas, paradojas y dobles sentidos para sorprender por la agudeza del pensamiento.","Los rasgos descritos corresponden, respectivamente, a",["el culteranismo (Texto 1) y el conceptismo (Texto 2).","el conceptismo (Texto 1) y el culteranismo (Texto 2).","el realismo (Texto 1) y el romanticismo (Texto 2)."],0,"Góngora: forma ornamentada. Quevedo: agudeza de conceptos."],
+["Garcilaso de la Vega: «Corrientes aguas, puras, cristalinas, / árboles que os estáis mirando en ellas [...]».","En este fragmento, la naturaleza aparece como",["un espacio ideal y armonioso (locus amoenus) que sirve de marco al sentimiento, rasgo del Renacimiento.","símbolo del desengaño y de la presencia de la muerte.","un escenario hostil que denuncia la corrupción de la corte."],0,"Naturaleza idealizada: estética renacentista."],
+["Tras asistir al baile del castillo de La Vaubyessard, Emma guarda la boquilla de un vizconde, recuerda cada detalle y siente que su casa en Tostes es más gris y su vida más vacía.","El baile funciona en la novela como",["un punto de inflexión que aviva sus fantasías de lujo y aumenta su insatisfacción con su vida real.","una experiencia que la reconcilia con su vida conyugal.","una prueba de que Emma pertenece a la aristocracia."],0,"Alimenta el ideal y agrava el contraste con su realidad."],
+["Animado por Homais y por Emma, que desea ver triunfar a su marido, Charles opera el pie zopo de Hipólito, un mozo de la posada. La operación fracasa y hay que amputar la pierna.","El episodio contribuye a la crítica social porque",["expone la vanidad y la incompetencia que se esconden tras las apariencias de progreso y prestigio profesional.","demuestra el éxito de la ciencia moderna frente a la superstición.","muestra la crueldad deliberada de Charles hacia sus pacientes."],0,"La ambición sin competencia causa daño real."],
+["Emma, angustiada, busca consuelo en el abate Bournisien, pero el cura, distraído con los niños del catecismo, responde con trivialidades y no atiende su desamparo.","La escena permite afirmar que",["las instituciones y figuras de autoridad del pueblo son indiferentes al sufrimiento individual, lo que refuerza la soledad de Emma.","el cura comprende profundamente el dilema espiritual de Emma.","Emma rechaza la ayuda del sacerdote por orgullo."],0,"Incomunicación: nadie en su entorno la escucha."],
+["Para romper con Emma, Rodolfo redacta una carta de frases hechas y, según el narrador, deja caer una gota de agua sobre el papel para simular una lágrima.","La técnica del narrador permite inferir que",["el sentimentalismo de Rodolfo es calculado y convencional, lo que desmonta la idea romántica del amor que Emma había creído vivir.","Rodolfo sufre sinceramente por la separación.","la carta demuestra que Emma era el gran amor de Rodolfo."],0,"El seductor finge: el amor romántico era una puesta en escena."],
+["En la boda de Emma y Charles se sirve un pastel montado: una torre de pisos con almenas, un templo, nichos y estatuillas de azúcar, y un cupido sobre un columpio de chocolate. El narrador lo describe con minuciosidad y sin comentarios explícitos.","Este tratamiento ilustra una técnica del realismo porque",["observa con detalle y distancia irónica el gusto pretencioso de la burguesía, sin recurrir a sermones.","idealiza la boda como un acontecimiento sublime.","evita toda descripción para centrarse en el mundo interior de los personajes."],0,"Descripción minuciosa + ironía = crítica implícita."],
+["Tras ser raptada y liberada, Laurencia irrumpe en la asamblea del pueblo y reprocha a los hombres su cobardía: dice que no merecen llamarse hombres si no vengan la afrenta, y que las mujeres actuarán si ellos no lo hacen.","La intervención de Laurencia",["la transforma de víctima en líder que moviliza al pueblo y rompe el rol pasivo esperado de una mujer.","muestra que se resigna a que el Comendador siga abusando.","busca únicamente una venganza personal sin involucrar al pueblo."],0,"Pasa del agravio individual a la acción colectiva."],
+["El Comendador exige a los jóvenes del pueblo servicios y favores a su antojo, manda azotar a quien le contradice y trata a las mujeres como botín, aunque su deber como señor era proteger a sus vasallos.","Lo anterior permite afirmar que la rebelión se justifica porque",["el Comendador rompe el pacto de protección que sustentaba su autoridad y se convierte en tirano.","los villanos ambicionan quitarle sus tierras por envidia.","el Comendador es un señor justo mal comprendido."],0,"Quien abusa deja de ser señor legítimo."],
+["Cuando el Comendador intenta forzar a Laurencia en el campo, Frondoso, escondido, toma la ballesta que aquel había dejado en el suelo y le apunta hasta obligarlo a soltarla.","Este gesto de Frondoso",["anuncia, a nivel individual, la defensa del honor que luego será colectiva: un villano se atreve a enfrentar al poderoso.","demuestra que Frondoso busca el poder político del Comendador.","prueba que los villanos son incapaces de defenderse."],0,"Primer acto de resistencia, anticipo de la rebelión."],
+["Fuenteovejuna mezcla escenas cómicas (con el gracioso Mengo) y el asesinato del Comendador, se divide en tres actos y presenta al pueblo como protagonista colectivo.","Esto la hace representativa de la comedia nueva de Lope porque",["rompe la separación entre lo trágico y lo cómico y da dignidad de héroes a personajes populares.","respeta estrictamente las tres unidades del teatro clásico.","excluye cualquier tema de honor y justicia."],0,"Lope mezcla géneros y eleva al villano."],
+["1. El niño se peinó solo.  2. Se alquilan cuartos para estudiantes.  3. Se vive bien en Cartago.","¿Cuál de las oraciones es una pasiva refleja?",["La oración 1.","La oración 2.","La oración 3."],1,"En la 2 «cuartos» es el sujeto paciente y concuerda con «alquilan». La 1 es reflexiva y la 3 es impersonal."],
+["«El pueblo celebró la hazaña de Laurencia.»","¿Cuál es la transformación correcta a pasiva con ser?",["La hazaña de Laurencia fue celebrada por el pueblo.","La hazaña de Laurencia fue celebrado por el pueblo.","La hazaña de Laurencia es celebrada por el pueblo."],0,"Concordancia con «hazaña» (celebrada) y mismo tiempo (pretérito)."],
+["«Habían muchos libros en la biblioteca, pero me alegro que los hayas devuelto.»","¿Cuál opción corrige todos los vicios del lenguaje?",["Había muchos libros en la biblioteca, pero me alegro que los hayas devuelto.","Había muchos libros en la biblioteca, pero me alegro de que los hayas devuelto.","Habían muchos libros en la biblioteca, pero me alegro de que los hayas devuelto."],1,"Solecismo («habían» → «había») y queísmo («me alegro de que»)."]
+];
+const SA=[
+["1. Nombre dos trabajos de Heracles y explique en una oración el reto que enfrentó en cada uno (2 pts).","Ejemplos: León de Nemea (piel invulnerable, lo estrangula); Cerbero (traerlo del Hades); Manzanas de las Hespérides (engañar a Atlas); Hidra (cabezas que se regeneran); Establos de Augías (limpiar en un día)."],
+["2. Mencione dos episodios de la primera parte de Don Quijote en que su idealismo choca con la realidad (2 pts).","Molinos de viento; Andrés y su amo; los galeotes; la venta tomada por castillo; los rebaños tomados por ejércitos."],
+["3. Indique una característica del culteranismo y una del conceptismo (2 pts).","Culteranismo: ornamentación, cultismos, hipérbaton, metáforas sensoriales (Góngora). Conceptismo: agudeza, paradoja, juegos de ideas y dobles sentidos (Quevedo)."],
+["4. Mencione dos personajes de Madame Bovary y explique en una oración cómo contribuyen a la crítica de la sociedad burguesa (2 pts).","Homais: vanidad y oportunismo recompensados. Lheureux: explota la vanidad de Emma. Bournisien: indiferencia de la Iglesia. Rodolfo/León: amor convencional y calculado."],
+["5. Explique el conflicto entre el Comendador y los villanos que origina la rebelión en Fuenteovejuna (1 pt).","El Comendador abusa de su poder (ofende el honor de los villanos, rapta mujeres, castiga) y rompe el deber de proteger a sus vasallos; el pueblo se rebela contra el tirano."],
+["6a. Transforme a pasiva con ser: «Laurencia convenció a los villanos.» (1 pt)","Los villanos fueron convencidos por Laurencia."],
+["6b. Identifique el vicio del lenguaje en «Me di cuenta que Emma estaba triste.» y corríjalo (1 pt).","Vicio: queísmo (omisión de la preposición exigida). Corrección: «Me di cuenta de que Emma estaba triste.»"]
+];
+const LG=[
+["1. La Odisea: a) la hospitalidad (xenia) y su violación; b) el regreso (nostos) y la identidad de Odiseo (4 pts).",["Xenia: Eumeo y Nausícaa frente a Polifemo y los pretendientes; castigo a quienes violan las normas de hospitalidad.","Nostos/identidad: Calipso y la oferta de inmortalidad, el disfraz de mendigo, el reconocimiento por Euriclea, Argos y Penélope."]],
+["2. Don Quijote: a) la relación entre don Quijote y Sancho (contraste y mutua influencia); b) la metaficción en la novela (4 pts).",["Sancho realista y práctico vs. Quijote idealista; con el tiempo se «quijotiza» Sancho y se «sanchifica» Quijote (Barataria, final).","Metaficción: Sansón Carrasco y el libro de sus aventuras, Cide Hamete Benengeli, escrutinio de la biblioteca."]],
+["3. Madame Bovary: a) las lecturas románticas y el bovarismo; b) el adulterio y el endeudamiento como camino a la ruina (4 pts).",["Lecturas del convento, el baile de La Vaubyessard, desprecio de su vida real y ensueño de ideales ajenos.","Rodolfo y León, las compras a crédito con Lheureux, el embargo, el suicidio y el destino de Berta."]],
+["4. Fuenteovejuna: a) la relación de los villanos con la monarquía; b) la solidaridad colectiva y la respuesta «Fuenteovejuna lo hizo» (4 pts).",["Rebelión contra el tirano, no contra el rey; vivas a Isabel y Fernando; el Maestre se disculpa; el rey perdona y toma al pueblo bajo su amparo.","Asamblea, decisión conjunta, respuesta unánime ante la tortura (incluido Mengo), imposibilidad de hallar un culpable único."]]
+];
+let ans=0,ok=0;
+const L=['A','B','C'];
+const s1=document.getElementById('s1');
+MC.forEach((q0,i)=>{
+ const idx=[0,1,2];
+ if(i!==25){for(let k=2;k>0;k--){const r=Math.floor(Math.random()*(k+1));[idx[k],idx[r]]=[idx[r],idx[k]]}}
+ const q=[q0[0],q0[1],idx.map(k=>q0[2][k]),idx.indexOf(q0[3]),q0[4]];
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML=`<h3>Pregunta ${i+1}</h3><div class="t">${q[0]}</div><p>${q[1]}</p>`+q[2].map((o,j)=>`<button class="opt" data-j="${j}">${L[j]}) ${o}</button>`).join('')+`<div class="ex" hidden></div>`;
+ d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const j=+b.dataset.j;ans++;
+  d.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===q[3])x.classList.add('ok')});
+  if(j===q[3])ok++;else b.classList.add('ko');
+  const e=d.querySelector('.ex');e.hidden=false;e.textContent=(j===q[3]?'✓ Correcto. ':'✗ La correcta es '+L[q[3]]+'. ')+q[4];
+  upd();
+ });
+ s1.appendChild(d);
+});
+const fin=document.createElement('div');fin.className='card fin';fin.hidden=true;
+fin.innerHTML='<div id="fr"></div><button class="btn" id="rs">Reiniciar sección I</button>';
+s1.appendChild(fin);
+document.getElementById('rs').onclick=()=>{ans=0;ok=0;s1.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.className='opt'});s1.querySelectorAll('.ex').forEach(e=>e.hidden=true);fin.hidden=true;upd();scrollTo(0,0)};
+function upd(){
+ document.getElementById('sc').textContent=`Aciertos: ${ok} / 28 · Respondidas: ${ans}`;
+ if(ans===28){fin.hidden=false;document.getElementById('fr').textContent=`Resultado: ${ok} de 28 (${Math.round(ok/28*100)}%)`}
+}
+const s2=document.getElementById('s2');
+SA.forEach(q=>{
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML=`<p>${q[0]}</p><textarea placeholder="Escriba su respuesta..."></textarea><button class="btn">Ver respuesta modelo</button><div class="mod" hidden>${q[1]}</div>`;
+ d.querySelector('.btn').onclick=()=>d.querySelector('.mod').hidden=false;
+ s2.appendChild(d);
+});
+const s3=document.getElementById('s3');
+LG.forEach(q=>{
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML=`<p>${q[0]}</p>`+[0,1].map(k=>`<textarea data-k="${k}" placeholder="Tema ${'ab'[k]}: mínimo 60 palabras, con ejemplo y argumento..."></textarea><div class="cnt">0 palabras (mínimo 60)</div>`).join('')+`<button class="btn">Ver ideas clave</button><div class="mod" hidden><b>a)</b> ${q[1][0]}<br><b>b)</b> ${q[1][1]}</div>`;
+ d.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{
+  const n=t.value.trim()?t.value.trim().split(/\s+/).length:0,c=t.nextElementSibling;
+  c.textContent=`${n} palabras (mínimo 60)`;c.className='cnt'+(n>=60?' good':'');
+ });
+ d.querySelector('.btn').onclick=()=>d.querySelector('.mod').hidden=false;
+ s3.appendChild(d);
+});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ ['s1','s2','s3'].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.s);
+ scrollTo(0,0);
+});
+</script>
+</body>
+</html>
